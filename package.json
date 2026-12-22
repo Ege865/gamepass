@@ -1,0 +1,38 @@
+{
+  "name": "gamepass",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"node --watch --import tsx server/main.ts\" \"vite\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "NODE_ENV=production node --import tsx server/main.ts",
+    "test": "node --import tsx --test server/*.test.ts",
+    "preview:demo": "vite build --mode demo"
+  },
+  "dependencies": {
+    "@fontsource-variable/commissioner": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "fflate": "^0.8.4",
+    "hono": "^5.0.5",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "tsx": "^4.23.16",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
